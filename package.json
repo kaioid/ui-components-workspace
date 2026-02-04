@@ -3,10 +3,19 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "build": "ng build ui-components",
+    "test": "ng test ui-components",
+    "build:ui": "ng build ui-components --configuration development && node ./scripts/patch-ui-components-package.mjs",
+    "build:ui:prod": "ng build ui-components --configuration production && node ./scripts/patch-ui-components-package.mjs",
+    "watch:ui": "ng build ui-components --watch --configuration development",
+    "link:ui": "npm run build:ui && npm link ./dist/ui-components",
+    "unlink:ui": "npm unlink --global @kaioid/ui-components",
+    "dryrun:ui": "npm run build:ui:prod && cd dist/ui-components && npm publish --dry-run",
+    "publish:ui": "npm run build:ui:prod && cd dist/ui-components && npm publish --access public",
+    "publish:ui:next": "npm run build:ui:prod && cd dist/ui-components && npm publish --access public --tag next",
+    "version:ui:patch": "npm --prefix projects/ui-components version patch --no-git-tag-version",
+    "version:ui:minor": "npm --prefix projects/ui-components version minor --no-git-tag-version",
+    "version:ui:major": "npm --prefix projects/ui-components version major --no-git-tag-version"
   },
   "prettier": {
     "printWidth": 100,
@@ -30,11 +39,16 @@
     "@angular/platform-browser": "^21.0.0",
     "@angular/router": "^21.0.0",
     "rxjs": "~7.8.0",
+    "tailwind-merge": "^3.4.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular/build": "^21.1.1",
     "@angular/cli": "^21.0.5",
     "@angular/compiler-cli": "^21.0.0",
-    "typescript": "~5.9.2"
+    "jsdom": "^27.1.0",
+    "ng-packagr": "^21.1.0",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
   }
 }

@@ -1,0 +1,56 @@
+/* Design tokens da lib (podem ser sobrescritos pela app)
+   Valores em HSL (triplets) para permitir opacity via Tailwind (ex: bg-primary/90) */
+:root {
+  --ui-background: 0 0% 100%;
+  --ui-foreground: 222 47% 11%;
+
+  --ui-card: 0 0% 100%;
+  --ui-card-foreground: 222 47% 11%;
+
+  --ui-muted: 210 40% 96%;
+  --ui-muted-foreground: 215 16% 47%;
+
+  --ui-border: 214 32% 91%;
+  --ui-input: 214 32% 91%;
+
+  --ui-primary: 199 89% 48%;
+  --ui-primary-foreground: 0 0% 100%;
+
+  --ui-secondary: 210 40% 96%;
+  --ui-secondary-foreground: 222 47% 11%;
+
+  --ui-danger: 0 84% 60%;
+  --ui-danger-foreground: 0 0% 100%;
+
+  --ui-ring: var(--ui-primary);
+
+  --ui-radius-sm: 0.375rem;
+  --ui-radius-md: 0.5rem;
+  --ui-radius-lg: 0.75rem;
+}
+
+/* Suporte a dark mode por classe */
+.dark {
+  --ui-background: 222 47% 11%;
+  --ui-foreground: 210 40% 98%;
+
+  --ui-card: 222 47% 13%;
+  --ui-card-foreground: 210 40% 98%;
+
+  --ui-muted: 217 33% 17%;
+  --ui-muted-foreground: 215 20% 65%;
+
+  --ui-border: 217 33% 17%;
+  --ui-input: 217 33% 17%;
+
+  --ui-primary: 199 89% 60%;
+  --ui-primary-foreground: 222 47% 11%;
+
+  --ui-secondary: 217 33% 17%;
+  --ui-secondary-foreground: 210 40% 98%;
+
+  --ui-danger: 0 84% 65%;
+  --ui-danger-foreground: 222 47% 11%;
+
+  --ui-ring: var(--ui-primary);
+}
