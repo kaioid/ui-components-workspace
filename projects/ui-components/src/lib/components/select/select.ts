@@ -109,7 +109,12 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
 
   @HostListener('document:click', ['$event'])
   onOutsideClick(event: MouseEvent) {
-    const target = event.target as HTMLElement;
+    const target = event.target;
+    if (!(target instanceof Element)) {
+      this.open.set(false);
+      return;
+    }
+
     if (!target.closest('ui-select')) {
       this.open.set(false);
     }

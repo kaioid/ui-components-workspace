@@ -4,7 +4,8 @@
   "scripts": {
     "ng": "ng",
     "build": "ng build ui-components",
-    "test": "ng test ui-components",
+    "test": "ng test ui-components --watch=false",
+    "test:watch": "ng test ui-components",
     "build:ui": "ng build ui-components --configuration development && node ./scripts/patch-ui-components-package.mjs",
     "build:ui:prod": "ng build ui-components --configuration production && node ./scripts/patch-ui-components-package.mjs",
     "watch:ui": "ng build ui-components --watch --configuration development",
