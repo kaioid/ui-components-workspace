@@ -1,6 +1,6 @@
 {
   "name": "@kaioid/ui-components",
-  "version": "0.1.7",
+  "version": "1.0.0",
   "peerDependencies": {
     "@angular/common": "^21.0.0",
     "@angular/core": "^21.0.0",
